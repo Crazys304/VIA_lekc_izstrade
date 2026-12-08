@@ -1,17 +1,29 @@
 #include <iostream>
 #include "functions.h"
+#include <fstream>
 using namespace std;
 
 // Galvenā funkcija - ievade/izvade un salīdzina pilotu datus
 int main() {
-    const int MAX_DRIVERS = 4;
-    string* names = new string[MAX_DRIVERS]; // Braucēju vārdu arrays
-    int* points = new int[MAX_DRIVERS]; // Punktu arrays
+    int maxDrivers = 0; // Tagad braucēju skaitu iegūst no config faila
+    string dbPath = "";
+
+    ifstream cfg("../config.txt"); // atver failu
+    cfg >> maxDrivers >> dbPath;     // nolasa skaitli un faila nosaukumu
+
+    // Validācija: ja fails nav atrasts vai skaitlis <= 0
+    if (maxDrivers <= 0 || dbPath == "") {
+        cout << "Kluda: nepareizs config.txt!" << endl;
+        return 1;
+    }
+
+    string* names = new string[maxDrivers]; // Braucēju vārdu arrays
+    int* points = new int[maxDrivers]; // Punktu arrays
 
     cout << "=== F1 Rezultati ===" << endl;
 
     // Ievada vārdu un punktus katram braucējam
-    for (int i = 0; i < MAX_DRIVERS; i++) {
+    for (int i = 0; i < maxDrivers; i++) {
         cout << "Ievadi pilota vardu: " << "\n";
         cin >> names[i];
 
@@ -41,10 +53,10 @@ int main() {
     // Izvade
     cout << "\n";
     cout << "========================" << "\n";
-    printAll(names, points, MAX_DRIVERS);
-    cout << names[findMaxIndex(points, MAX_DRIVERS)] << " ir lideris" << "\n";
-    cout << names[findMinIndex(points, MAX_DRIVERS)] << " ir pedejais" << "\n";
-    cout << "Videjie punkti: " << average(points, MAX_DRIVERS) << endl;
+    printAll(names, points, maxDrivers);
+    cout << names[findMaxIndex(points, maxDrivers)] << " ir lideris" << "\n";
+    cout << names[findMinIndex(points, maxDrivers)] << " ir pedejais" << "\n";
+    cout << "Videjie punkti: " << average(points, maxDrivers) << endl;
     cout << "========================" << "\n";
 
     delete[] names;
