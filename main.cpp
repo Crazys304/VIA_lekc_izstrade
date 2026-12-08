@@ -1,6 +1,7 @@
 #include <iostream>
 #include "functions.h"
 #include <fstream>
+#include "database.h"
 using namespace std;
 
 // Galvenā funkcija - ievade/izvade un salīdzina pilotu datus
@@ -14,6 +15,13 @@ int main() {
     // Validācija: ja fails nav atrasts vai skaitlis <= 0
     if (maxDrivers <= 0 || dbPath == "") {
         cout << "Kluda: nepareizs config.txt!" << endl;
+        return 1;
+    }
+
+    // Atver datubāzi un izpilda automātiskās migrācijas
+    sqlite3* db = openDb("../" + dbPath);
+    if (db == nullptr || runMigrations(db) < 0) {
+        cout << "Kluda: neizdevas sagatavot datubazi!" << endl;
         return 1;
     }
 
@@ -58,6 +66,13 @@ int main() {
     cout << names[findMinIndex(points, maxDrivers)] << " ir pedejais" << "\n";
     cout << "Videjie punkti: " << average(points, maxDrivers) << endl;
     cout << "========================" << "\n";
+
+    // Saglabā braucējus datubāzē
+    for (int i = 0; i < maxDrivers; i++) {
+        saveDriver(db, names[i], points[i]);
+    }
+    closeDb(db);
+    cout << "Dati saglabati datubaze (" << dbPath << ")!" << endl;
 
     delete[] names;
     delete[] points;

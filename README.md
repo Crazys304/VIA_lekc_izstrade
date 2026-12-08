@@ -22,6 +22,15 @@ Lietotājs ievada braucēju vārdus un punktus, programma izvada:
 - `isNameTaken` — pārbauda, vai vārds jau ir izmantots
 - `isValidName` — pārbauda, vai vārdā ir tikai burti
 
+## Datubāze un konfigurācija
+
+- Iestatījumi tiek nolasīti no `config.txt` (pilotu skaits un DB faila nosaukums).
+- Programma izmanto **SQLite** datubāzi un startā automātiski izpilda 2 shēmas migrācijas (`drivers` tabulas izveide un `team` kolonnas pievienošana).
+
+## Kā palaist testus
+
+1. CLion augšējā izvēlnē izvēlies mērķi `tests` un spied **Run** (vai komandrindā `ctest`).
+
 ## Kā palaist
 
 1. Atver projektu ar CLion
