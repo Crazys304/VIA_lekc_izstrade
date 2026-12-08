@@ -10,7 +10,8 @@ target_include_directories(sqlite3 PUBLIC third_party/sqlite)
 target_link_libraries(sqlite3 PUBLIC Threads::Threads ${CMAKE_DL_LIBS})
 
 # Kopīgās funkcijas vienā bibliotēkā
-add_library(core functions.cpp)
+add_library(core functions.cpp database.cpp)
+target_include_directories(core PUBLIC ${CMAKE_SOURCE_DIR})
 target_link_libraries(core PUBLIC sqlite3)
 
 # Galvenā programma

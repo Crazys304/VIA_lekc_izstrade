@@ -1,6 +1,7 @@
 #include <cassert>
 #include <iostream>
 #include "functions.h"
+#include "database.h"
 using namespace std;
 
 int main() {
@@ -16,6 +17,15 @@ int main() {
     string names[2] = {"Max", "Lando"};
     assert(isNameTaken(names, 2, "Max"));
     assert(!isNameTaken(names, 2, "Oscar"));
+
+    // Datubāzes migrāciju tests (":memory:" ir īslaicīga DB operatīvajā atmiņā)
+    sqlite3* db = openDb(":memory:");
+    assert(db != nullptr);
+    assert(getSchemaVersion(db) == 0);
+    assert(runMigrations(db) == 2); // tukšai DB izpildās abas migrācijas
+    assert(getSchemaVersion(db) == 2);
+    assert(runMigrations(db) == 0); // otrreiz nedara neko
+    closeDb(db);
 
     cout << "Visi testi OK" << endl;
     return 0;
