@@ -3,8 +3,15 @@ project(VIA_lekc_izstrade)
 
 set(CMAKE_CXX_STANDARD 14)
 
+# SQLite bibliotēka
+find_package(Threads REQUIRED)
+add_library(sqlite3 third_party/sqlite/sqlite3.c)
+target_include_directories(sqlite3 PUBLIC third_party/sqlite)
+target_link_libraries(sqlite3 PUBLIC Threads::Threads ${CMAKE_DL_LIBS})
+
 # Kopīgās funkcijas vienā bibliotēkā
 add_library(core functions.cpp)
+target_link_libraries(core PUBLIC sqlite3)
 
 # Galvenā programma
 add_executable(VIA_lekc_izstrade main.cpp)
